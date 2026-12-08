@@ -1,0 +1,6 @@
+carrier_id,carrier_name,service_type,rate_per_parcel_kes
+CR01,Kifaru Couriers,National road courier,320
+CR02,Pwani Express,Coast and national road courier,300
+CR03,Tembo Freight,National road courier (economy),230
+CR04,Duma Riders,Motorbike same-day and next-day (Nairobi metro),180
+CR05,Safiri Parcels,National road and matatu parcel service,270

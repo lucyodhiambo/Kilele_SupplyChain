@@ -1,0 +1,193 @@
+set search_path to supplychain;
+
+--Knowing the tables
+--How many orders are delivered, cancelled and still in transit?
+
+select order_status, count(*) as total_orders
+from orders o 
+group by o.order_status 
+order by total_orders desc;
+
+--how many delivered orders have a missing or impossible delivered_date?
+select count(*) filter(where delivered_date is null) as missing_date,
+		count(*) filter(where delivered_date < purchased_at::date) as impossible_date,
+		count(*) filter(where delivered_date is null or delivered_date < purchased_at::date) as total_of_invalid
+		from orders
+		where order_status ='delivered';
+
+select * from orders o 
+limit 2;
+
+q2i--What share of valid delivered orders arrived on time?
+
+create view valid_deliveries as
+select *
+from orders o 
+where order_status = 'delivered'
+	and delivered_date is not null 
+	and delivered_date >= purchased_at::date;
+
+
+select count(*) as valid_orders,
+		count(*)filter(where delivered_date <= promised_date) as timely_orders,
+		round(100.0 * count(*) filter(where delivered_date <= promised_date)/count(*),1)as timely_pcurrent_catalog 
+		from valid_deliveries;
+
+--q2iiOn average, how many days does an order wait before the seller dispatches it?
+select round(avg(dispatched_date - purchased_at::date), 2) as avg_days_to_dispatch,
+       round(avg(delivered_date - purchased_at::date), 2)  as avg_days_to_delivery,
+       percentile_cont(0.5) within group (
+           order by delivered_date - purchased_at::date
+       ) as median_days_to_delivery
+from supplychain.valid_deliveries;
+
+--q2iii In which months does the on-time rate drop the most?
+with monthly as (
+    select date_trunc('month', purchased_at)::date as order_month,
+           count(*) AS orders,
+           round(100.0 * count(*) filter (where delivered_date <= promised_date)
+                 / count(*), 1) as on_time_pct
+    from supplychain.valid_deliveries
+    group by 1
+)
+select order_month, orders, on_time_pct,
+       on_time_pct - lag(on_time_pct) over (order by order_month) as change_points
+from monthly
+order by order_month;
+
+
+--q3i Which carrier has the highest late rate, and how many days late are its late parcels on average?
+select c.carrier_name,
+      count(*) as delivered_orders,
+       count(*) filter (where v.delivered_date > v.promised_date) as late_orders,
+       round(100.0 * count(*) filter (where v.delivered_date > v.promised_date)
+             / count(*), 1) as late_pct,
+      round(avg(v.delivered_date - v.promised_date)
+             filter (where v.delivered_date > v.promised_date), 2) as avg_days_late
+from supplychain.valid_deliveries v
+join supplychain.carriers c on c.carrier_id = v.carrier_id
+group by c.carrier_name
+order by late_pct desc;
+
+--q3ii Which sellers miss their ship-by date most often?
+select s.seller_id,s.seller_name, s.city,
+       count(*) as total_orders,
+       count(*) filter (where v.dispatched_date > v.ship_by_date) as missed_orders,
+       round(100.0 * count(*) filter (where v.dispatched_date > v.ship_by_date)
+             / count(*), 1) as missed_pct
+from supplychain.valid_deliveries v
+join supplychain.sellers s on s.seller_id = v.seller_id
+group by s.seller_id, s.seller_name, s.city
+having count(*) >= 100
+order by missed_pct desc
+limit 10;
+
+--q3iiiWhich counties and routes have the worst late rate?
+select cu.county,
+      count(*) as total_orders,
+       count(*) filter (where v.delivered_date > v.promised_date) as late_orders,
+       round(100.0 * count(*) filter (where v.delivered_date > v.promised_date)
+             / count(*), 1) as late_pct
+from supplychain.valid_deliveries v
+join supplychain.customers cu on cu.customer_id = v.customer_id
+group by cu.county
+having count(*) >= 100
+order by late_pct desc
+limit 10;
+
+--q4iHow much lower is the average review score for late orders?
+select case when v.delivered_date <= v.promised_date then 'On time'
+            else 'Late' end as delivery_group,
+       count(*) as reviews,
+      round(avg(r.review_score), 2) as avg_score,
+       round(100.0 * count(*) filter (where r.review_score <= 2)
+             / count(*), 1) as low_star_pct
+from supplychain.valid_deliveries v
+join supplychain.reviews r on r.order_id = v.order_id
+group by delivery_group
+order by avg_score desc;
+
+--q4iiWhat share of reviews are 1 or 2 stars when an order is 6 or more days late?
+with reviewed as (
+    select v.delivered_date - v.promised_date as days_late,
+           r.review_score
+    from supplychain.valid_deliveries v
+   join supplychain.reviews r on r.order_id = v.order_id
+)
+select case
+           when days_late <= 0 then '1. On time'
+          when days_late <= 2 then '2. 1-2 days late'
+           when days_late <= 5 then '3. 3-5 days late'
+          else '4. 6+ days late'
+       end as lateness_group,
+       count(*) as reviews,
+       round(avg(review_score), 2) as avg_score,
+       round(100.0 * count(*) filter (where review_score <= 2)
+             / count(*), 1) as low_star_pct
+from reviewed
+group by lateness_group
+order by lateness_group;
+
+--q5iDoes a lower rate per parcel mean worse service? Compare each carrier's rate with its on-time rate and review score.
+create view supplychain.carrier_scorecard as
+with performance as (
+    select c.carrier_name,
+           c.rate_per_parcel_kes,
+           count(*) as delivered_orders,
+           round(100.0 * count(*) filter (where v.delivered_date <= v.promised_date)
+                 / count(*), 1) as on_time_pct,
+           round(avg(r.review_score), 2) as avg_review_score
+    FROM supplychain.valid_deliveries v
+    JOIN supplychain.carriers c on c.carrier_id = v.carrier_id
+    left join supplychain.reviews r on r.order_id = v.order_id
+    group by c.carrier_name, c.rate_per_parcel_kes
+)
+select *,
+       rank() over (order by on_time_pct desc) as performance_rank
+from performance;
+
+--viewing
+SELECT * FROM supplychain.carrier_scorecard
+ORDER BY performance_rank;
+
+--q5iiWhich routes need a longer promised delivery date?
+create view supplychain.monthly_trend as
+with monthly as (
+    select DATE_TRUNC('month', purchased_at)::date as order_month,
+           count(*) AS orders,
+           round(100.0 * count(*) filter (where delivered_date <= promised_date)
+                 / count(*), 1) as on_time_pct
+    from supplychain.valid_deliveries
+    group by 1
+)
+select order_month,
+       orders,
+       on_time_pct,
+       lag(on_time_pct) over (order by order_month) as previous_month_pct,
+       on_time_pct - lag(on_time_pct) over (order by order_month) as change_points
+from monthly;
+
+--viewing
+select * from supplychain.monthly_trend
+order by order_month;
+
+--q5iiiWhat on-time target would you set, and what would it take to reach it?
+select s.city as seller_city,
+       cu.county as customer_county,
+       count(*) as total_orders,
+       ROUND(100.0 * count(*) filter (where v.delivered_date > v.promised_date)
+             / count(*), 1) as late_pct,
+       round(avg(v.promised_date - v.purchased_at::date), 1) as avg_promised_days,
+       round(avg(v.delivered_date - v.purchased_at::date), 1) as avg_actual_days,
+       percentile_cont(0.8) within group (
+           order by v.delivered_date - v.purchased_at::date
+       ) as days_covering_80_pct
+from supplychain.valid_deliveries v
+join supplychain.sellers s on s.seller_id = v.seller_id
+join supplychain.customers cu on cu.customer_id = v.customer_id
+group by s.city, cu.county
+having count(*) >= 50
+order by late_pct desc
+limit 10;
+
+

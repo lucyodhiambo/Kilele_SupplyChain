@@ -1,0 +1,23 @@
+Cleaning log
+
+I excluded 23 of 24,885 delivered orders from delivery measures, leaving 24,862 valid deliveries.
+
+Issue							Orders excluded			Reason
+Marked delivered, but delivered_date is missing			14		There is no way to tell whether they arrived on time or how long they took
+delivered_date is earlier than the purchase date		9		An order can't arrive before it is bought, so the date is wrong
+
+Cancelled orders (684) and in-transit orders (331) are also left out, because they are not completed deliveries.
+
+No orders were deleted. All 25,900 remain in the orders table, and the exclusions are applied through the valid_deliveries view:
+
+
+
+CREATE VIEW supplychain.valid_deliveries AS
+SELECT *
+FROM supplychain.orders
+WHERE order_status = 'delivered'
+  AND delivered_date IS NOT NULL
+  AND delivered_date >= purchased_at::date;
+
+
+

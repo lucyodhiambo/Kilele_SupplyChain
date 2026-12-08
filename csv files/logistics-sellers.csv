@@ -1,0 +1,81 @@
+seller_id,seller_name,city,county,main_category,joined_date
+S001,Kijani Mobile,Nairobi,Nairobi,Phones & Accessories,2021-12-30
+S002,Kito Grocers,Nairobi,Nairobi,Groceries,2021-09-27
+S003,Kesho Electronics,Nairobi,Nairobi,Electronics,2022-08-21
+S004,Imani Beauty,Nairobi,Nairobi,Beauty & Personal Care,2022-08-10
+S005,Bahati Fashions,Nairobi,Nairobi,Fashion,2021-01-13
+S006,Uhuru Mobile,Nairobi,Nairobi,Phones & Accessories,2021-02-18
+S007,Upendo Electronics,Nairobi,Nairobi,Electronics,2022-08-03
+S008,Nyota Kids Corner,Nairobi,Nairobi,Baby & Kids,2021-05-17
+S009,Taji Mobile,Nairobi,Nairobi,Phones & Accessories,2021-09-28
+S010,Kesho Sports,Nairobi,Nairobi,Sports & Outdoors,2021-12-28
+S011,Fanaka Beauty,Nairobi,Nairobi,Beauty & Personal Care,2022-02-08
+S012,Rafiki Kids Corner,Nairobi,Nairobi,Baby & Kids,2021-01-30
+S013,Baraka Electronics,Nairobi,Nairobi,Electronics,2022-09-17
+S014,Wema Kids Corner,Nairobi,Nairobi,Baby & Kids,2021-06-04
+S015,Starehe Mobile,Nairobi,Nairobi,Phones & Accessories,2021-10-26
+S016,Faraja Fashions,Nairobi,Nairobi,Fashion,2021-04-11
+S017,Chui Fashions,Nairobi,Nairobi,Fashion,2021-09-07
+S018,Riziki Mobile,Nairobi,Nairobi,Phones & Accessories,2022-06-01
+S019,Pendo Grocers,Nairobi,Nairobi,Groceries,2021-09-22
+S020,Nyota Kids Corner Nairobi,Nairobi,Nairobi,Baby & Kids,2021-12-19
+S021,Wema Kids Corner Nairobi,Nairobi,Nairobi,Baby & Kids,2022-05-22
+S022,Fanaka Mobile,Nairobi,Nairobi,Phones & Accessories,2021-02-12
+S023,Chui Beauty,Nairobi,Nairobi,Beauty & Personal Care,2021-05-19
+S024,Kijani Hardware,Nairobi,Nairobi,Hardware & Tools,2022-06-22
+S025,Jamii Grocers,Nairobi,Nairobi,Groceries,2021-05-25
+S026,Upendo Fashions,Nairobi,Nairobi,Fashion,2022-07-18
+S027,Kesho Mobile,Nairobi,Nairobi,Phones & Accessories,2022-05-27
+S028,Pendo Mobile,Nairobi,Nairobi,Phones & Accessories,2022-03-25
+S029,Faraja Fashions Nairobi,Nairobi,Nairobi,Fashion,2022-02-14
+S030,Chui Fashions Nairobi,Nairobi,Nairobi,Fashion,2022-07-23
+S031,Wema Electronics,Nairobi,Nairobi,Electronics,2022-09-26
+S032,Uhuru Home Store,Nairobi,Nairobi,Home & Kitchen,2022-02-15
+S033,Amani Home Store,Nairobi,Nairobi,Home & Kitchen,2021-02-09
+S034,Uhuru Hardware,Nairobi,Nairobi,Hardware & Tools,2022-08-17
+S035,Malaika Mobile,Nairobi,Nairobi,Phones & Accessories,2022-01-17
+S036,Mwangaza Grocers,Nairobi,Nairobi,Groceries,2021-11-17
+S037,Kijani Beauty,Nairobi,Nairobi,Beauty & Personal Care,2021-11-12
+S038,Saba Electronics,Nairobi,Nairobi,Electronics,2021-03-20
+S039,Riziki Grocers,Nairobi,Nairobi,Groceries,2021-12-17
+S040,Nuru Home Store,Nairobi,Nairobi,Home & Kitchen,2022-01-29
+S041,Bidii Bookshop,Nairobi,Nairobi,Books & Stationery,2022-03-05
+S042,Uhuru Grocers,Nairobi,Nairobi,Groceries,2022-03-30
+S043,Pambo Hardware,Nairobi,Nairobi,Hardware & Tools,2021-12-01
+S044,Upendo Mobile,Nairobi,Nairobi,Phones & Accessories,2021-07-25
+S045,Amani Fashions,Nairobi,Nairobi,Fashion,2022-06-03
+S046,Hodari Grocers,Nairobi,Nairobi,Groceries,2021-03-27
+S047,Upendo Grocers,Mombasa,Mombasa,Groceries,2022-02-07
+S048,Zawadi Electronics,Mombasa,Mombasa,Electronics,2021-11-06
+S049,Maridadi Electronics,Mombasa,Mombasa,Electronics,2021-02-21
+S050,Nyota Mobile,Mombasa,Mombasa,Phones & Accessories,2022-08-18
+S051,Pendo Fashions,Mombasa,Mombasa,Fashion,2021-01-03
+S052,Mwangaza Home Store,Mombasa,Mombasa,Home & Kitchen,2022-01-21
+S053,Wema Grocers,Mombasa,Mombasa,Groceries,2021-12-21
+S054,Kito Fashions,Mombasa,Mombasa,Fashion,2021-01-25
+S055,Mwangaza Fashions,Mombasa,Mombasa,Fashion,2021-10-19
+S056,Hodari Electronics,Mombasa,Mombasa,Electronics,2021-07-07
+S057,Kesho Grocers,Kisumu,Kisumu,Groceries,2021-04-25
+S058,Baraka Home Store,Kisumu,Kisumu,Home & Kitchen,2022-02-08
+S059,Lulu Grocers,Kisumu,Kisumu,Groceries,2022-04-18
+S060,Twiga Grocers,Kisumu,Kisumu,Groceries,2022-03-01
+S061,Bidii Fashions,Kisumu,Kisumu,Fashion,2022-08-18
+S062,Imani Fashions,Kisumu,Kisumu,Fashion,2021-08-22
+S063,Imani Grocers,Kisumu,Kisumu,Groceries,2022-06-30
+S064,Malaika Mobile Kisumu,Kisumu,Kisumu,Phones & Accessories,2021-05-20
+S065,Mwangaza Electronics,Nakuru,Nakuru,Electronics,2022-03-11
+S066,Bahati Mobile,Nakuru,Nakuru,Phones & Accessories,2021-07-19
+S067,Mapema Fashions,Nakuru,Nakuru,Fashion,2022-01-14
+S068,Maridadi Fashions,Nakuru,Nakuru,Fashion,2022-04-02
+S069,Nuru Electronics,Nakuru,Nakuru,Electronics,2022-07-26
+S070,Mwangaza Mobile,Nakuru,Nakuru,Phones & Accessories,2021-08-16
+S071,Saba Electronics Nakuru,Nakuru,Nakuru,Electronics,2022-05-06
+S072,Malaika Mobile Nakuru,Nakuru,Nakuru,Phones & Accessories,2022-01-26
+S073,Pendo Grocers Eldoret,Eldoret,Uasin Gishu,Groceries,2022-01-30
+S074,Wema Fashions,Eldoret,Uasin Gishu,Fashion,2021-02-08
+S075,Kijani Mobile Eldoret,Eldoret,Uasin Gishu,Phones & Accessories,2021-08-24
+S076,Jabali Bookshop,Eldoret,Uasin Gishu,Books & Stationery,2021-01-13
+S077,Sifa Fashions,Eldoret,Uasin Gishu,Fashion,2021-08-03
+S078,Maridadi Mobile,Eldoret,Uasin Gishu,Phones & Accessories,2021-10-05
+S079,Zawadi Fashions,Eldoret,Uasin Gishu,Fashion,2021-02-06
+S080,Upendo Electronics Eldoret,Eldoret,Uasin Gishu,Electronics,2021-06-10
